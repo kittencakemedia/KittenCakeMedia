@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KittenCakeMedia - NPC Elevation Portal</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #16213e;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            max-width: 420px;
+            width: 100%;
+            border: 1px solid #0f3460;
+        }
+        h1 {
+            font-size: 1.5rem;
+            color: #e94560;
+            margin-top: 0;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            margin-top: -10px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #a0a0c0;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #0f3460;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        input[type="text"]::placeholder {
+            color: #5a5a7a;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #c73e54;
+        }
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            line-height: 1.5;
+        }
+        .success {
+            background-color: #1e5128;
+            color: #b8f0c0;
+            border: 1px solid #2d6a3f;
+        }
+        .error {
+            background-color: #4a1e2a;
+            color: #f0b8c0;
+            border: 1px solid #6a2d3f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>NPC Elevation Portal</h1>
+    <p class="subtitle">Prove you deserve more than a background role.</p>
+    <form id="puzzleForm">
+        <div class="form-group">
+            <label for="userName">Your Name:</label>
+            <input type="text" id="userName" name="userName" placeholder="Identify yourself, NPC" required>
+        </div>
+        <div class="form-group">
+            <label for="puzzleAnswer">Puzzle Answer:</label>
+            <input type="text" id="puzzleAnswer" name="puzzleAnswer" placeholder="Enter the phrase from the book" required>
+        </div>
+        <button type="submit">Submit for Elevation</button>
+    </form>
+    <div id="message"></div>
+</div>
+
+<script>
+    // --- CONFIGURATION ---
+    const SECRET_ANSWER = "We are all in this together";
+
+    // Snarky failure messages — one is chosen at random each time.
+    const FAILURE_MESSAGES = [
+        "Sorry, you have to stay in NPC status for now.",
+        "You're used to NPC status anyway.",
+        "Maybe read the book again and then come back and try again.",
+        "NPC status has its advantages.",
+        "You're meant for greater things, just not at the moment."
+    ];
+
+    // --- LOGIC ---
+    const form = document.getElementById('puzzleForm');
+    const messageDiv = document.getElementById('message');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Stop the page from reloading
+
+        const userName = document.getElementById('userName').value.trim();
+        const userAnswer = document.getElementById('puzzleAnswer').value.trim();
+
+        // Basic validation
+        if (userName === '' || userAnswer === '') {
+            messageDiv.textContent = "Nice try, NPC. Fill out both fields.";
+            messageDiv.className = "error";
+            messageDiv.style.display = "block";
+            return;
+        }
+
+        // Compare the user's answer with the secret answer (case-insensitive)
+        // We also strip punctuation so "together." and "together" both match.
+        const normalize = (str) => str.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+        const isCorrect = normalize(userAnswer) === normalize(SECRET_ANSWER);
+
+        if (isCorrect) {
+            messageDiv.textContent = `Congratulations, ${userName}! You've been elevated to NPC+ status!!!`;
+            messageDiv.className = "success";
+        } else {
+            // Pick a random failure message
+            const randomIndex = Math.floor(Math.random() * FAILURE_MESSAGES.length);
+            messageDiv.textContent = FAILURE_MESSAGES[randomIndex];
+            messageDiv.className = "error";
+        }
+        messageDiv.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
